@@ -331,4 +331,33 @@ print(df.pivot_table(values='D',index=['A', 'B'],columns=['C']))
 
 
 # Data Input and Output
+# CSV | Excel | HTML | SQL
 
+# CSV
+csv_file = pd.read_csv('example')
+print(csv_file)
+
+df = pd.read_csv('example')
+df.to_csv('my_output', index=False)
+
+read = pd.read_csv('my_output')
+print(read)
+
+# Excel
+ex_file = pd.read_excel('Excel_Sample.xlsx',sheet_name='Sheet1')
+print(ex_file)
+
+df.to_excel('Excel_Sample2.xlsx',sheet_name='NewSheet')
+
+# HTML
+data = pd.read_html('http://www.fdic.gov/bank/individual/failed/banklist.html')
+print(data[0])
+
+# SQL
+from sqlalchemy import create_engine
+
+engine = create_engine('sqlite:///:memory:')
+df.to_sql('my_table',engine)
+
+sqldf = pd.read_sql('my_table',con=engine)
+print(sqldf)
