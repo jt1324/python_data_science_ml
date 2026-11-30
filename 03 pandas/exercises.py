@@ -1,51 +1,56 @@
 # **** Salaries Exercises ****
 # Import pandas as pd.
-
+from numpy.core.defchararray import upper
+import pandas as pd
 
 # Read Salaries.csv as a dataframe called sal.
-
+data = pd.read_csv('Salaries.csv')
+# print(data)
 
 # Check the head of the DataFrame.
-
+print(data.head())
 
 # Use the .info() method to find out how many entries there are.
-
+print(data.info())
 
 # What is the average BasePay?
-
+print(data['BasePay'].mean())
 
 # What is the highest amount of OvertimePay in the dataset?
-
+print(data['OvertimePay'].max())
 
 # What is the job title of  JOSEPH DRISCOLL ? Note: Use all caps, otherwise you may get an answer that doesn't match up 
 # (there is also a lowercase Joseph Driscoll).
-
+print(data[data['EmployeeName'] == 'JOSEPH DRISCOLL']['JobTitle'])
 
 # How much does JOSEPH DRISCOLL make (including benefits)?
-
+print(data[data['EmployeeName'] == 'JOSEPH DRISCOLL']['TotalPay'])
 
 # What is the name of highest paid person (including benefits)?
-
+print(data[data['TotalPay'] == data['TotalPay'].max()]['EmployeeName'])
 
 # What is the name of lowest paid person (including benefits)? Do you notice something strange about how much he or she is paid?
-
+print(data[data['TotalPay'] == data['TotalPay'].min()][['EmployeeName','TotalPay']])
+print(data[data['TotalPay'] == data['TotalPay'].min()])
 
 # What was the average (mean) BasePay of all employees per year?
-
+group_data = data.groupby('Year')
+print(group_data['BasePay'].mean())
 
 # How many unique job titles are there?
+print(len(data['JobTitle'].unique()))
 
+# What are the top 5 most common jobs?
+print(data.groupby('JobTitle').size().sort_values(ascending=False).head(5))
 
- # What are the top 5 most common jobs?
+# How many Job Titles were represented by only one person in 2013? (e.g. Job Titles with only one occurence in 2013?)
+count = data[data['Year'] == 2013].groupby('JobTitle').size() == 1
+print((count == 1).sum())
 
+# How many people have the word Chief in their job title? (This is pretty tricky)
+print(data['JobTitle'].str.contains('Chief', case=False).sum())
 
- # How many Job Titles were represented by only one person in 2013? (e.g. Job Titles with only one occurence in 2013?)
-
-
- # How many people have the word Chief in their job title? (This is pretty tricky)
-
-
- # Bonus: Is there a correlation between length of the Job Title string and Salary?
+# Bonus: Is there a correlation between length of the Job Title string and Salary?
 
 
 
