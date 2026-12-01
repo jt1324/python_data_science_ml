@@ -27,11 +27,11 @@ print(data[data['EmployeeName'] == 'JOSEPH DRISCOLL']['JobTitle'])
 print(data[data['EmployeeName'] == 'JOSEPH DRISCOLL']['TotalPay'])
 
 # What is the name of highest paid person (including benefits)?
-print(data[data['TotalPay'] == data['TotalPay'].max()]['EmployeeName'])
+print(data[data['TotalPayBenefits'] == data['TotalPayBenefits'].max()]['EmployeeName'])
 
 # What is the name of lowest paid person (including benefits)? Do you notice something strange about how much he or she is paid?
-print(data[data['TotalPay'] == data['TotalPay'].min()][['EmployeeName','TotalPay']])
-print(data[data['TotalPay'] == data['TotalPay'].min()])
+print(data[data['TotalPayBenefits'] == data['TotalPayBenefits'].min()][['EmployeeName','TotalPayBenefits']])
+print(data[data['TotalPayBenefits'] == data['TotalPayBenefits'].min()])
 
 # What was the average (mean) BasePay of all employees per year?
 group_data = data.groupby('Year')
@@ -48,10 +48,12 @@ count = data[data['Year'] == 2013].groupby('JobTitle').size() == 1
 print((count == 1).sum())
 
 # How many people have the word Chief in their job title? (This is pretty tricky)
-print(data['JobTitle'].str.contains('Chief', case=False).sum())
+print(data['JobTitle'].str.contains('Chief|CHIEF', case=False).sum())
+print(sum(data['JobTitle'].str.upper().str.contains('CHIEF')))
 
 # Bonus: Is there a correlation between length of the Job Title string and Salary?
-
+data['title_len'] = data['JobTitle'].apply(len)
+print(data[['TotalPayBenefits', 'title_len']].corr())
 
 
 
