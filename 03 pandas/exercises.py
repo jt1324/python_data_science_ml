@@ -2,6 +2,7 @@
 # Import pandas as pd.
 from numpy.core.defchararray import upper
 import pandas as pd
+from sqlalchemy import asc
 
 # Read Salaries.csv as a dataframe called sal.
 data = pd.read_csv('Salaries.csv')
@@ -60,45 +61,58 @@ print(data[['TotalPayBenefits', 'title_len']].corr())
 
 # **** Ecommerce Purchase Exercises ****
 # Import pandas and read in the Ecommerce Purchases csv file and set it to a DataFrame called ecom.
-
+# import pandas as pd
+table = pd.read_csv('Ecommerce Purchases')
+print(table)
 
 # Check the head of the DataFrame.
-
+print(table.head(2))
 
 # How many rows and columns are there?
-
+print(table.info())
 
 # What is the average Purchase Price?
-
+print(table['Purchase Price'].mean())
 
 # What were the highest and lowest purchase prices?
-
+print(table[table['Purchase Price'] == table['Purchase Price'].max()]['Purchase Price'])
+print(table[table['Purchase Price'] == table['Purchase Price'].min()]['Purchase Price'])
 
 # How many people have English 'en' as their Language of choice on the website?
-
+print(table.groupby('Language').size())
 
 # How many people have the job title of "Lawyer" ?
-
+print(table['Job'].str.contains('Lawyer').sum())
 
 # How many people made the purchase during the AM and how many people made the purchase during PM ?
 # Hint: Check out value_counts()
-
+print(table.groupby('AM or PM').size())
 
 # What are the 5 most common Job Titles?
+print(table.groupby('Job').size().sort_values(ascending=False).head(5))
 
-
-# Someone made a purchase that came from Lot: \"90 WT\" , what was the Purchase Price for this transaction?
-
+# Someone made a purchase that came from Lot: "90 WT" , what was the Purchase Price for this transaction?
+print(table[table['Lot'] == '90 WT']['Purchase Price'])
 
 # What is the email of the person with the following Credit Card Number: 4926535242672853
-
+print(table[table['Credit Card'] == 4926535242672853]['Email'])
 
 # How many people have American Express as their Credit Card Provider *and* made a purchase above $95 ?
-
+print(len(table[(table['CC Provider'] == 'American Express') & (table['Purchase Price'] > 95)]))
 
 # Hard: How many people have a credit card that expires in 2025?
+print((table['CC Exp Date'].str.split('/').str[1] == '25').sum())
 
+year = table['CC Exp Date'].str.split('/')
+qty = 0
+for i in year:
+    if i[1] == '25':
+        qty += 1
+    else:
+        qty
+print(qty)
 
 # Hard: What are the top 5 most popular email providers/hosts (e.g. gmail.com, yahoo.com, etc...)
-
+table['email_prov'] = table['Email'].str.split('@').str[1]
+print(table.groupby('email_prov').size().sort_values(ascending=False).head(5))
 
