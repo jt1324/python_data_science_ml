@@ -90,6 +90,7 @@ print(table.groupby('AM or PM').size())
 
 # What are the 5 most common Job Titles?
 print(table.groupby('Job').size().sort_values(ascending=False).head(5))
+print(table['AM or PM'].value_counts().head(5))
 
 # Someone made a purchase that came from Lot: "90 WT" , what was the Purchase Price for this transaction?
 print(table[table['Lot'] == '90 WT']['Purchase Price'])
