@@ -1,3 +1,4 @@
+from matplotlib.lines import lineStyles
 import matplotlib.pyplot as plt
 
 import numpy as np
@@ -99,5 +100,65 @@ ax.plot(x,x**3, label='X Cube')
 ax.legend(loc=0)
 plt.tight_layout()
 
+# plt.show()
+# fig.savefig('my_pic.png',dpi=200)                               # save teh chart (.png, .jpg, ...)
+
+
+
+
+# Matplotlib part3
+
+# setting colors
+fig = plt.figure()
+
+ax = fig.add_axes([0.1,0.1,0.8,0.8])
+
+ax.plot(x,y,color='purple')                                      # accept RGB Hex Code - colors
+# plt.show()
+
+# line width
+fig = plt.figure()
+
+ax = fig.add_axes([0.1,0.1,0.8,0.8])
+
+ax.plot(x,y,color='grey',lw=3,alpha=0.2)                                      # accept RGB Hex Code - colors | alpha is the transparency
+# plt.show()
+
+# line style
+fig = plt.figure()
+
+ax = fig.add_axes([0.1,0.1,0.8,0.8])
+
+ax.plot(x,y,color='red',lw=3,ls='--')                                         # '-.' '..' '-'
+# plt.show()
+
+# Markers
+fig = plt.figure()
+
+ax = fig.add_axes([0.1,0.1,0.8,0.8])
+
+ax.plot(x,y,color='blue',lw=2,ls='-',marker='o',markersize=10,
+        markerfacecolor='yellow',markeredgewidth=3,markeredgecolor='red')      # '+' '1' 
+# plt.show()
+
+# Control over axis apperance
+# Plot range
+
+fig = plt.figure()
+
+ax = fig.add_axes([0.1,0.1,0.8,0.8])
+
+ax.plot(x,y,color='blue',lw=2,ls='--')
+
+ax.set_xlim([0,1])                                                              # xlim - axes X limit, then select the tange
+ax.set_ylim([0,2])
+# plt.show()
+
+# Special Plot Types
+
+from random import sample
+
+data = sample(range(1, 1000),100)
+plt.figure()
+plt.hist(data)
 plt.show()
-fig.savefig('my_pic.png',dpi=200)                               # save teh chart (.png, .jpg, ...)
