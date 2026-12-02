@@ -28,7 +28,7 @@ plt.plot(y,x, 'b')
 # plt.show()
 
 
-#OOP
+#OOM
 fig = plt.figure()
 
 axes = fig.add_axes([0.1,0.1,0.8,0.8])
@@ -48,8 +48,56 @@ axes1.set_title('Larger Plot')
 
 axes2.plot(y,x)
 axes2.set_title('Smaller Plot')
-plt.show()
+# plt.show()
+
 
 
 
 # Matplotlib part2
+
+# fig,axes = plt.subplots(nrows=3,ncols=3)
+# axes[0].plot(x,y)
+# plt.tight_layout()
+# plt.show()
+
+fig,axes = plt.subplots(nrows=1,ncols=2)
+
+# for current_ax in axes:
+#     current_ax.plot(x,y)
+
+axes[0].plot(x,y)
+axes[0].set_title('First Plot')
+
+axes[1].plot(y,x)
+axes[1].set_title('Second PLot')
+# plt.show()
+
+
+# Figure Size and DPI
+
+fig = plt.figure(figsize=(8,2))
+
+ax = fig.add_axes([0,0,1,1])
+ax.plot(x,y)
+plt.tight_layout()
+
+
+fig,axes = plt.subplots(nrows=2,ncols=1,figsize=(8,2))
+axes[0].plot(x,y)
+axes[1].plot(y,x)
+plt.tight_layout()
+# plt.show()
+
+# export
+
+fig = plt.figure()
+
+ax = fig.add_axes([0.1,0.1,0.8,0.8])
+ax.plot(x,x**2, label='X Squared')
+ax.plot(x,x**3, label='X Cube')
+
+ax.legend(loc=0)
+plt.tight_layout()
+
+plt.show()
+fig.savefig('my_pic.png',dpi=200)                               # save teh chart (.png, .jpg, ...)
