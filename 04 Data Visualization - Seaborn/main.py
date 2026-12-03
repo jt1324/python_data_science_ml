@@ -162,3 +162,13 @@ plt.show()
 g = sns.FacetGrid(data=tips,col='time',row='smoker')
 g.map(plt.scatter,'total_bill','tip')
 plt.show()
+
+
+
+
+# Regression Plots
+
+# lm plot
+sns.lmplot(x='total_bill',y='tip', data=tips, hue='sex',markers=['o','v'],scatter_kws={'s':50})
+plt.show()
+
