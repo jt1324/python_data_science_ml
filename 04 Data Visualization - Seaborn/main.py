@@ -172,3 +172,15 @@ plt.show()
 sns.lmplot(x='total_bill',y='tip', data=tips, hue='sex',markers=['o','v'],scatter_kws={'s':50})
 plt.show()
 
+
+
+
+# Style and color
+
+sns.set_style('ticks')
+sns.countplot(x='sex',data=tips)
+sns.despine(left=True,bottom=True)
+plt.show()
+
+sns.lmplot(x='total_bill',y='tip', data=tips, hue='sex',palette='inferno')
+plt.show()
