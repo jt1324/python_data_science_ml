@@ -12,20 +12,17 @@ sns.displot(tips['total_bill'], kde=True, stat='density', bins=40)
 
 
 # Joint plot
-
 sns.jointplot(x='total_bill',y='tip',data=tips)              # other type of charts. Add after tips with ',' then kind = 'reg' | 'kde' | 'hex'
 # plt.show()
 
 
 # Pair plot
-
 sns.pairplot(tips, hue='sex')                               # hue breaks the charts by a non numerical column
 sns.pairplot(tips, hue='sex',palette='coolwarm')                                
 plt.show()
 
 
 # Rug plot
-
 sns.rugplot(tips['total_bill'])
 plt.show()
 
@@ -144,4 +141,24 @@ plt.show()
 
 # Clustermap
 sns.clustermap(fp)
+plt.show()
+
+
+
+
+# Grids
+
+iris = sns.load_dataset('iris')
+
+# Pair Grid
+g = sns.PairGrid(iris)
+
+g.map_diag(sns.displot)
+g.map_upper(plt.scatter)
+g.map_lower(sns.kdeplot)
+plt.show()
+
+# Facet Grid
+g = sns.FacetGrid(data=tips,col='time',row='smoker')
+g.map(plt.scatter,'total_bill','tip')
 plt.show()
