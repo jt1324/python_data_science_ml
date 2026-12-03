@@ -91,3 +91,37 @@ plt.yticks([])
 # Set title
 plt.suptitle("Sum of the Basis Functions")
 plt.show()
+
+
+
+
+# Categorical Plots
+
+# Bar plot
+sns.barplot(x='sex',y='total_bill',data=tips,estimator=np.std)
+plt.show()
+
+
+# Count plot
+sns.countplot(x='sex',data=tips)
+plt.show()
+
+# Box plot
+sns.boxplot(x='day',y='total_bill', data=tips,hue='smoker')         # hue breaks the chart by other criteria
+plt.show()
+
+# Violin plot
+sns.violinplot(x='day',y='total_bill', data=tips,hue='sex',split=True)
+plt.show()
+
+# Strip plot
+sns.stripplot(x='day',y='total_bill',data=tips,jitter=True,hue='sex',dodge=True)
+plt.show()
+
+# Swarm plot
+sns.swarmplot(x='day',y='total_bill',data=tips)
+plt.show()
+
+# Factor plot (cat plot)
+sns.catplot(x='day',y='total_bill',data=tips,kind='bar')
+plt.show()
