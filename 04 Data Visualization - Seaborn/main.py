@@ -125,3 +125,23 @@ plt.show()
 # Factor plot (cat plot)
 sns.catplot(x='day',y='total_bill',data=tips,kind='bar')
 plt.show()
+
+
+
+
+# Matrix plots
+
+flights = sns.load_dataset('flights')
+
+# Heatmap
+tc = tips.corr(numeric_only=True)
+sns.heatmap(tc,annot=True)
+plt.show()
+
+fp = flights.pivot_table(index='month',columns='year',values='passengers')
+sns.heatmap(fp)
+plt.show()
+
+# Clustermap
+sns.clustermap(fp)
+plt.show()
